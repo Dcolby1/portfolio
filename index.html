@@ -253,7 +253,7 @@
 <header class="masthead">
   <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
     <div class="font-mono text-xs ink-soft whitespace-nowrap" style="letter-spacing: 0.22em;">
-      <span class="hidden sm:inline">VOL · I <span class="accent">·</span> </span>PORTFOLIO<span class="hidden sm:inline"> MMXXVI</span>
+      <span class="hidden sm:inline">VOL · II <span class="accent">·</span> </span>PORTFOLIO<span class="hidden sm:inline"> <span data-roman-year>MMXXVI</span></span>
     </div>
     <nav aria-label="Sections" class="flex gap-5 sm:gap-10 font-mono text-xs uppercase" style="letter-spacing: 0.2em;">
       <a href="#work" class="nav-link">Work</a>
@@ -617,12 +617,25 @@
 
 <footer class="rule-t py-10">
   <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 font-mono text-xs ink-soft" style="letter-spacing: 0.18em;">
-    <div>© MMXXVI <span class="accent">·</span> DEVIN COLBY</div>
+    <div>© <span data-roman-year>MMXXVI</span> <span class="accent">·</span> DEVIN COLBY</div>
     <div>BUILT IN KNOXVILLE, TN</div>
   </div>
 </footer>
 
 <script>
+  // Current year in Roman numerals (the MMXXVI in the HTML is the fallback)
+  (function () {
+    const toRoman = (n) => [
+      [1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'],
+      [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']
+    ].reduce((out, [value, numeral]) => {
+      while (n >= value) { out += numeral; n -= value; }
+      return out;
+    }, '');
+    const year = toRoman(new Date().getFullYear());
+    document.querySelectorAll('[data-roman-year]').forEach(el => { el.textContent = year; });
+  })();
+
   // Reveal sections on scroll
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {

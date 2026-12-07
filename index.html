@@ -1,526 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Devin Colby — Applied AI Engineer & Historian</title>
-  <meta name="description" content="Portfolio of Devin Colby. Applied AI engineer & historian and University of Tennessee, Knoxville graduate. Builds RAG systems, LLM applications, and offline AI tools.">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <style>
-    :root {
-      --bg: #f5f0e6;
-      --bg-alt: #ede5d4;
-      --ink: #1a1814;
-      --ink-soft: #5a544a;
-      --accent: #b8451a;
-      --accent-light: #d97244;
-      --rule: #d4c8b3;
-    }
-
-    * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-
-    body {
-      font-family: 'Geist', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      font-feature-settings: "ss01", "ss02", "kern";
-    }
-
-    .font-serif { font-family: 'Fraunces', Georgia, serif; font-feature-settings: "ss01", "ss02"; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
-
-    /* Paper grain overlay */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.5;
-      z-index: 1;
-      mix-blend-mode: multiply;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
-    }
-
-    main, header, footer { position: relative; z-index: 2; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .fade-up { animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
-    .delay-1 { animation-delay: 0.1s; }
-    .delay-2 { animation-delay: 0.25s; }
-    .delay-3 { animation-delay: 0.4s; }
-
-    .display-name {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(4.5rem, 14vw, 13rem);
-      line-height: 0.88;
-      letter-spacing: -0.045em;
-      font-variation-settings: "opsz" 144;
-    }
-    .display-name .first { font-weight: 300; font-style: italic; }
-    .display-name .last  { font-weight: 400; }
-
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-    }
-
-    .accent { color: var(--accent); }
-    .ink-soft { color: var(--ink-soft); }
-    .rule-t { border-top: 1px solid var(--rule); }
-    .rule-b { border-bottom: 1px solid var(--rule); }
-
-    /* Drop cap */
-    .drop-cap::first-letter {
-      font-family: 'Fraunces', serif;
-      font-style: italic;
-      font-weight: 400;
-      font-size: 4.8em;
-      line-height: 0.82;
-      float: left;
-      margin-right: 0.08em;
-      margin-top: 0.04em;
-      color: var(--accent);
-    }
-
-    /* Masthead */
-    .masthead {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background-color: rgba(245, 240, 230, 0.82);
-      backdrop-filter: blur(12px) saturate(140%);
-      -webkit-backdrop-filter: blur(12px) saturate(140%);
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .nav-link {
-      transition: color 0.25s ease;
-      position: relative;
-    }
-    .nav-link:hover { color: var(--accent); }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: -3px; left: 0;
-      width: 100%; height: 1px;
-      background: currentColor;
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform 0.3s ease;
-    }
-    .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
-
-    .status-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.18em;
-      padding: 0.3rem 0.7rem;
-      border: 1px solid currentColor;
-      border-radius: 999px;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4em;
-    }
-    .status-pill .dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-    .status-pill.live { color: var(--accent); }
-    .status-pill.live .dot { animation: pulse 2s ease-in-out infinite; }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.2); }
-    }
-
-    /* Project card */
-    .project-card { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
-    .project-card:hover { transform: translateX(4px); }
-    .project-card .arrow {
-      display: inline-block;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .project-card:hover .arrow { transform: translate(6px, -6px); }
-
-    .tech-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      padding: 0.3rem 0.65rem;
-      border-radius: 4px;
-      background: rgba(26, 24, 20, 0.06);
-      color: var(--ink-soft);
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
-    }
-    .tech-tag:hover {
-      background: rgba(184, 69, 26, 0.08);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .link-arrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding-bottom: 2px;
-      border-bottom: 1px solid currentColor;
-      transition: color 0.2s ease, transform 0.2s ease;
-      display: inline-block;
-    }
-    .link-arrow:hover { color: var(--accent); transform: translateY(-1px); }
-
-    /* Smooth scroll */
-    html { scroll-behavior: smooth; }
-
-    /* Selection */
-    ::selection { background: var(--accent); color: var(--bg); }
-
-    /* Scroll-revealed sections */
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.9s ease, transform 0.9s ease; }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-
-    /* Subtle decorative ornament */
-    .ornament {
-      display: inline-block;
-      color: var(--accent);
-      opacity: 0.7;
-      font-family: 'Fraunces', serif;
-      font-style: italic;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c35">
+  <meta name="description" content="Devin Colby's portfolio of applied AI, software development, and historical research. Explore deployed projects, professional experience, and résumé.">
+  <title>Devin Colby | Applied AI &amp; Software Development</title>
+  <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-
-<!-- Masthead -->
-<header class="masthead">
-  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-    <div class="font-mono text-xs ink-soft" style="letter-spacing: 0.22em;">
-      <span class="hidden sm:inline">VOL · I </span><span class="accent">·</span> PORTFOLIO MMXXVI
-    </div>
-    <nav class="flex gap-6 sm:gap-10 font-mono text-xs uppercase" style="letter-spacing: 0.2em;">
-      <a href="#work" class="nav-link">Work</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#contact" class="nav-link">Contact</a>
-    </nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap mast"><a class="wordmark" href="#main" aria-label="Devin Colby, introduction"><span class="mark" aria-hidden="true">dc</span> Devin Colby</a>
+    <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
-
-<main>
-
-<!-- Hero -->
-<section class="max-w-6xl mx-auto px-6 pt-16 sm:pt-28 pb-28">
-  <div class="section-label mb-10 fade-up">
-    Knoxville, Tennessee <span class="accent mx-2">·</span> University of Tennessee
-  </div>
-  <h1 class="display-name mb-12 fade-up delay-1">
-    <span class="first">Devin</span><br>
-    <span class="last">Colby.</span>
-  </h1>
-  <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-end">
-    <div class="md:col-span-7 fade-up delay-2">
-      <p class="font-serif text-2xl md:text-[2rem] leading-[1.25] font-light italic">
-        Applied AI engineer<br>
-        & historian — building<br>
-        systems where language<br>
-        models meet <span class="accent not-italic font-normal">human context</span>.
-      </p>
+<main id="main">
+  <section class="wrap intro" aria-labelledby="name">
+    <div class="identity">
+      <p class="eyebrow"><span class="stroke"></span> Knoxville, Tennessee</p>
+      <h1 id="name">Devin Colby</h1>
+      <p class="role">Applied AI &amp; software development</p>
+      <p class="bio">I earned degrees in applied artificial intelligence and history at the University of Tennessee, Knoxville. I’ve cataloged primary sources for museum exhibitions and written software that turns degree audits into searchable records for academic advisors.</p>
+      <div class="actions"><a class="primary" href="Devin_Colby_Resume.pdf" download>Download résumé <span class="format">PDF</span></a><a class="textlink" href="https://github.com/Dcolby1">GitHub <span aria-hidden="true">↗</span></a></div>
     </div>
-    <div class="md:col-span-4 md:col-start-9 fade-up delay-3 font-mono text-xs ink-soft" style="line-height: 2;">
-      <div>B.S. APPLIED ARTIFICIAL INTELLIGENCE</div>
-      <div>B.A. HISTORY</div>
-      <div class="mt-4 pt-4 rule-t">UNIVERSITY OF TENNESSEE, KNOXVILLE</div>
-      <div>GRADUATED · DEC. 2026</div>
-      <a href="/Devin_Colby_Resume.pdf" class="link-arrow mt-4 inline-block" download>Download résumé (PDF) ↓</a>
-    </div>
-  </div>
-</section>
-
-<!-- About -->
-<section id="about" class="rule-t">
-  <div class="max-w-4xl mx-auto px-6 py-24 reveal">
-    <div class="section-label mb-12">§ I &nbsp;—&nbsp; About</div>
-    <p class="font-serif text-xl md:text-2xl leading-[1.55] drop-cap">
-      I graduated from the University of Tennessee, Knoxville, with a B.S. in <em>Applied Artificial Intelligence</em> and a B.A. in <em>History</em>. I’ve built a movie recommender that learns from what I skip, an advising tool that searches university records, and an offline assistant that runs on consumer hardware. My history training shapes how I build all three. Before I trust an answer, I want to know where it came from, whose perspective it reflects, and what the source leaves out.
-    </p>
-    <div class="mt-10 ornament text-2xl">❦</div>
-  </div>
-</section>
-
-<!-- Work -->
-<section id="work" class="rule-t">
-  <div class="max-w-6xl mx-auto px-6 py-24">
-    <div class="flex justify-between items-baseline mb-16 reveal">
-      <div class="section-label">§ II &nbsp;—&nbsp; Selected Work</div>
-      <div class="font-mono text-xs ink-soft">05 PROJECTS</div>
-    </div>
-
-    <!-- Project 01 — WatchWise -->
-    <article class="project-card rule-t pt-12 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 reveal">
-      <div class="md:col-span-3">
-        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;01</div>
-        <span class="status-pill live"><span class="dot"></span>Live</span>
-      </div>
-      <div class="md:col-span-9">
-        <h3 class="font-serif text-4xl md:text-5xl font-light mb-3 leading-tight">
-          WatchWise <span class="arrow accent">↗</span>
-        </h3>
-        <p class="font-serif italic text-xl ink-soft mb-6">A watchlist that learns from what you watch and what you skip.</p>
-        <p class="text-base leading-relaxed mb-6 max-w-2xl">
-          A Next.js Progressive Web App for discovering movies and shows. Four rating choices, from enjoyed to not interested, help shape the next set of recommendations. Supabase keeps favorites, ratings, and watchlists in sync across devices signed in to the same account.
-        </p>
-        <div class="flex flex-wrap gap-2 mb-8">
-          <span class="tech-tag">Next.js</span>
-          <span class="tech-tag">Supabase</span>
-          <span class="tech-tag">Anthropic API</span>
-          <span class="tech-tag">Vercel</span>
-          <span class="tech-tag">PWA</span>
-        </div>
-        <div class="flex gap-8">
-          <a href="https://watchwise-nine.vercel.app/" target="_blank" rel="noopener" class="link-arrow">View Live ↗</a>
-          <a href="https://github.com/Dcolby1/watchwise" target="_blank" rel="noopener" class="link-arrow">Source ↗</a>
-        </div>
-      </div>
+    <article class="feature" aria-labelledby="vital">
+      <div class="feature-head"><span class="kicker">Featured project</span><span class="kicker">UT capstone · 2026</span></div>
+      <h2 id="vital"><a href="https://vital-vols-dashboard.vercel.app/">Vital Vols <span aria-hidden="true">↗</span></a></h2>
+      <p>I designed, coded, and deployed our team’s dashboard for reviewing software delivery risks. Managers can follow a change in the monthly portfolio totals down to an individual project’s schedule, budget, or quality rating.</p>
+<figure class="chart"><figcaption>Monthly project ratings <span>2026 · Sample data</span></figcaption><ul class="chartrows"><li><span>Feb</span><span class="bar" role="img" aria-label="2 red, 2 yellow, 8 green, 0 unreported" title="2 red, 2 yellow, 8 green, 0 unreported"><i class="v-red" style="flex:2"></i><i class="v-yellow" style="flex:2"></i><i class="v-green" style="flex:8"></i></span></li><li><span>Mar</span><span class="bar" role="img" aria-label="2 red, 2 yellow, 8 green, 0 unreported" title="2 red, 2 yellow, 8 green, 0 unreported"><i class="v-red" style="flex:2"></i><i class="v-yellow" style="flex:2"></i><i class="v-green" style="flex:8"></i></span></li><li><span>Apr</span><span class="bar" role="img" aria-label="2 red, 4 yellow, 6 green, 0 unreported" title="2 red, 4 yellow, 6 green, 0 unreported"><i class="v-red" style="flex:2"></i><i class="v-yellow" style="flex:4"></i><i class="v-green" style="flex:6"></i></span></li><li><span>May</span><span class="bar" role="img" aria-label="1 red, 6 yellow, 5 green, 0 unreported" title="1 red, 6 yellow, 5 green, 0 unreported"><i class="v-red" style="flex:1"></i><i class="v-yellow" style="flex:6"></i><i class="v-green" style="flex:5"></i></span></li><li><span>Jun</span><span class="bar" role="img" aria-label="2 red, 5 yellow, 5 green, 0 unreported" title="2 red, 5 yellow, 5 green, 0 unreported"><i class="v-red" style="flex:2"></i><i class="v-yellow" style="flex:5"></i><i class="v-green" style="flex:5"></i></span></li><li><span>Jul</span><span class="bar" role="img" aria-label="2 red, 5 yellow, 3 green, 2 unreported" title="2 red, 5 yellow, 3 green, 2 unreported"><i class="v-red" style="flex:2"></i><i class="v-yellow" style="flex:5"></i><i class="v-green" style="flex:3"></i><i class="v-unreported" style="flex:2"></i></span></li></ul><div class="legend"><span><i class="v-red"></i>Red</span><span><i class="v-yellow"></i>Yellow</span><span><i class="v-green"></i>Green</span><span><i class="v-unreported"></i>Unreported</span></div></figure>
     </article>
-
-    <!-- Project 02 — Advising Vols -->
-    <article class="project-card rule-t pt-12 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 reveal">
-      <div class="md:col-span-3">
-        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;02</div>
-        <span class="status-pill ink-soft"><span class="dot"></span>Working Prototype</span>
-      </div>
-      <div class="md:col-span-9">
-        <h3 class="font-serif text-4xl md:text-5xl font-light mb-3 leading-tight">Advising Vols</h3>
-        <p class="font-serif italic text-xl ink-soft mb-6">RAG-powered academic advising for the University of Tennessee.</p>
-        <p class="text-base leading-relaxed mb-6 max-w-2xl">
-          A Retrieval-Augmented Generation system that lets students and academic advisors query UTK policy, course, and enrollment data in natural language — replacing manual lookups across scattered PDFs and portals. Includes a custom PDF parsing pipeline that ingests DARS (Degree Audit Reporting System) documents across multiple program formats, plus separate student- and advisor-facing portals. Built with a five-person team.
-        </p>
-        <div class="flex flex-wrap gap-2 mb-8">
-          <span class="tech-tag">Python</span>
-          <span class="tech-tag">RAG</span>
-          <span class="tech-tag">LangChain</span>
-          <span class="tech-tag">Vector DB</span>
-          <span class="tech-tag">Streamlit</span>
-          <span class="tech-tag">PDF Parsing</span>
-        </div>
-        <div class="flex gap-8">
-          <a href="https://github.com/Dcolby1/Dars-advising-bot" target="_blank" rel="noopener" class="link-arrow">Source ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- Project 03 — Offline AI -->
-    <article class="project-card rule-t pt-12 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 reveal">
-      <div class="md:col-span-3">
-        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;03</div>
-        <span class="status-pill ink-soft"><span class="dot"></span>Completed</span>
-      </div>
-      <div class="md:col-span-9">
-        <h3 class="font-serif text-4xl md:text-5xl font-light mb-3 leading-tight">Offline AI System</h3>
-        <p class="font-serif italic text-xl ink-soft mb-6">Local LLM inference, no internet required.</p>
-        <p class="text-base leading-relaxed mb-6 max-w-2xl">
-          A fully offline AI system that runs large language models locally on consumer hardware — no cloud, no API calls, no internet dependency. Implements a local RAG pipeline with ChromaDB for vector storage, supporting document-grounded question answering with low-latency private inference. Includes formal HCI documentation and Wizard of Oz usability testing.
-        </p>
-        <div class="flex flex-wrap gap-2 mb-8">
-          <span class="tech-tag">Ollama</span>
-          <span class="tech-tag">Phi-3 Mini</span>
-          <span class="tech-tag">ChromaDB</span>
-          <span class="tech-tag">Python</span>
-          <span class="tech-tag">Local RAG</span>
-        </div>
-        <div class="flex gap-8">
-          <a href="https://github.com/Dcolby1/local-assistant" target="_blank" rel="noopener" class="link-arrow">Source ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="project-card rule-t pt-12 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 reveal">
-      <div class="md:col-span-3">
-        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;04</div>
-      </div>
-      <div class="md:col-span-9">
-        <h3 class="font-serif text-4xl md:text-5xl font-light mb-3 leading-tight">Larder &amp; Hearth</h3>
-        <p class="font-serif italic text-xl ink-soft mb-6">One pantry list for two people standing in different aisles.</p>
-        <p class="text-base leading-relaxed mb-6 max-w-2xl">A shared kitchen code connects two devices to the same fridge, freezer, and pantry inventory. Ingredients marked as running low update in real time. The recipe generator turns what’s on hand into printable cards and can suggest a few extras for a shopping trip.</p>
-        <div class="flex flex-wrap gap-2 mb-8"><span class="tech-tag">Next.js</span> <span class="tech-tag">Supabase Realtime</span> <span class="tech-tag">Anthropic API</span></div>
-        <a href="https://larder-hearth.vercel.app/" target="_blank" rel="noopener" class="link-arrow">Open Larder &amp; Hearth ↗</a>
-      </div>
-    </article>
-
-    <article class="project-card rule-t pt-12 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 reveal">
-      <div class="md:col-span-3">
-        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;05</div>
-      </div>
-      <div class="md:col-span-9">
-        <h3 class="font-serif text-4xl md:text-5xl font-light mb-3 leading-tight">Vital Vols</h3>
-        <p class="font-serif italic text-xl ink-soft mb-6">A monthly health check for software delivery teams.</p>
-        <p class="text-base leading-relaxed mb-6 max-w-2xl">Our capstone team built a browser dashboard for comparing project assessments month by month. A reviewer can start with a portfolio-wide trend, drill into a project’s schedule or quality ratings, and see where a report is missing. CSV and JSON imports let teams bring their own assessments.</p>
-        <div class="flex flex-wrap gap-2 mb-8"><span class="tech-tag">JavaScript</span> <span class="tech-tag">Data visualization</span> <span class="tech-tag">CSV / JSON</span></div>
-        <a href="https://vital-vols-dashboard.vercel.app/" target="_blank" rel="noopener" class="link-arrow">Open Vital Vols ↗</a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- Toolkit -->
-<section id="toolkit" class="rule-t">
-  <div class="max-w-6xl mx-auto px-6 py-24 reveal">
-    <div class="section-label mb-14">§ III &nbsp;—&nbsp; Toolkit</div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
-      <div>
-        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.2em;">LANGUAGES & FRAMEWORKS</div>
-        <p class="font-serif text-xl leading-relaxed">Python <span class="ornament">·</span> JavaScript <span class="ornament">·</span> React <span class="ornament">·</span> Next.js</p>
-      </div>
-      <div>
-        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.2em;">AI & MACHINE LEARNING</div>
-        <p class="font-serif text-xl leading-relaxed">Retrieval-Augmented Generation <span class="ornament">·</span> LangChain <span class="ornament">·</span> Hugging Face <span class="ornament">·</span> Ollama <span class="ornament">·</span> ChromaDB <span class="ornament">·</span> Anthropic API <span class="ornament">·</span> Prompt engineering <span class="ornament">·</span> Local LLM deployment</p>
-      </div>
-      <div>
-        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.2em;">DATA & BACKEND</div>
-        <p class="font-serif text-xl leading-relaxed">pandas <span class="ornament">·</span> scikit-learn <span class="ornament">·</span> NumPy <span class="ornament">·</span> REST APIs <span class="ornament">·</span> FastAPI <span class="ornament">·</span> Flask <span class="ornament">·</span> Supabase <span class="ornament">·</span> Vercel</p>
-      </div>
-      <div>
-        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.2em;">TOOLS & VISUALIZATION</div>
-        <p class="font-serif text-xl leading-relaxed">Git <span class="ornament">·</span> GitHub <span class="ornament">·</span> Tableau <span class="ornament">·</span> PDF parsing pipelines <span class="ornament">·</span> Data ingestion</p>
-      </div>
-      <div class="md:col-span-2">
-        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.2em;">HARDWARE & SYSTEMS</div>
-        <p class="font-serif text-xl leading-relaxed">Computer hardware troubleshooting <span class="ornament">·</span> CompTIA A+ (in progress)</p>
+  </section>
+  <section id="work" class="work">
+    <div class="wrap">
+      <h2 class="section-title">More projects</h2>
+      <div class="projects">
+        <article><p class="eyebrow">Academic advising</p><h3>Advising Vols</h3>
+          <p>On a five-person team, I wrote a PDF parser that extracted courses, credit hours, and unmet requirements from UT degree audits. I also developed the student and advisor interfaces for reviewing proposed semester plans.</p>
+          <p class="tech">Python · Streamlit · Document retrieval</p>
+          <a class="textlink" href="https://github.com/Dcolby1/Dars-advising-bot">View advising prototype <span aria-hidden="true">↗</span></a>
+        </article>
+        <article><p class="eyebrow">Film &amp; television</p><h3>WatchWise</h3>
+          <p>I built a movie and TV recommender that distinguishes between disliking a title and passing on it. It uses favorites and past ratings to suggest six titles at a time and saves each viewer’s watchlist across devices.</p>
+          <p class="tech">Next.js · Supabase · Anthropic API</p>
+          <div class="links"><a class="textlink" href="https://watchwise-nine.vercel.app/">Open WatchWise <span aria-hidden="true">↗</span></a><a class="secondary-link" href="https://github.com/Dcolby1/watchwise">Source code</a></div>
+        </article>
+        <article><p class="eyebrow">Household software</p><h3>Larder &amp; Hearth</h3>
+          <p>I built a shared inventory for the fridge, freezer, and pantry. Two cooks can update the same kitchen from their phones, flag ingredients that are running low, and generate printable recipes using what they have on hand.</p>
+          <p class="tech">Next.js · Supabase Realtime · Anthropic API</p>
+          <a class="textlink" href="https://larder-hearth.vercel.app/">Open Larder &amp; Hearth <span aria-hidden="true">↗</span></a>
+        </article>
+        <article><p class="eyebrow">Local AI</p><h3>Offline document assistant</h3>
+          <p>I built a question-answering system that runs on consumer hardware. It retrieves passages from a local document collection and uses a local language model to answer questions. I evaluated the interface through usability testing.</p>
+          <p class="tech">Python · Ollama · Phi-3 Mini · ChromaDB</p>
+        </article>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- Background / Experience -->
-<section id="background" class="rule-t">
-  <div class="max-w-6xl mx-auto px-6 py-24">
-    <div class="section-label mb-14 reveal">§ IV &nbsp;—&nbsp; Background</div>
-
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 rule-t pt-10 pb-2 reveal">
-      <div class="md:col-span-3 font-mono text-xs ink-soft">JULY – DECEMBER 2026</div>
-      <div class="md:col-span-9">
-        <div class="font-serif text-2xl md:text-3xl mb-1 font-light">Oak Ridge Associated Universities (ORAU)</div>
-        <div class="font-mono text-xs ink-soft mb-4" style="letter-spacing: 0.15em;">AI INTEGRATION INTERN <span class="accent">·</span> OAK RIDGE, TN</div>
-        <p class="text-base leading-relaxed max-w-3xl">Completed my AI integration internship in December 2026.</p>
-      </div>
+  </section>
+  <section class="wrap background" id="background">
+    <div><h2 class="section-title">Experience</h2>
+      <div class="entry"><h3>AI Integration Intern</h3><p class="org">Oak Ridge Associated Universities (ORAU)</p><p class="meta">July–December 2026 · Oak Ridge, TN</p></div>
+      <div class="entry"><h3>East Tennessee Historical Society &amp; Museum</h3><p>Cataloged primary sources for archival research, exhibitions, and public programs.</p></div>
+      <div class="entry"><h3>Howard Baker Center for Public Policy</h3><p>Supported event coordination and public outreach for the university’s nonpartisan policy center.</p></div>
+      <div class="entry"><h3>Whole Foods Market</h3><p>Provided customer service in a high-volume retail environment in Knoxville.</p></div>
     </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 rule-t pt-10 pb-2 reveal">
-      <div class="md:col-span-3 font-mono text-xs ink-soft" style="letter-spacing: 0.2em;">RECENT</div>
-      <div class="md:col-span-9">
-        <div class="font-serif text-2xl md:text-3xl mb-1 font-light">East Tennessee Historical Society & Museum</div>
-        <div class="font-mono text-xs ink-soft mb-4" style="letter-spacing: 0.15em;">ARCHIVAL RESEARCH <span class="accent">·</span> KNOXVILLE, TN</div>
-        <p class="text-base leading-relaxed max-w-3xl">
-          Supported archival research and public programming, organizing and cataloging large volumes of primary source materials and contextualizing documents for research and public-facing exhibitions.
-        </p>
-      </div>
+    <div><h2 class="section-title">Education</h2>
+      <div class="entry"><h3>University of Tennessee, Knoxville</h3><p>B.S. in Applied Artificial Intelligence<br>B.A. in History</p><p class="meta">December 2026 · GPA 3.45</p></div>
+      <div class="entry"><h3>Pellissippi State Community College</h3><p>Associate of Science</p><p class="meta">2022</p></div>
+      <h2 class="section-title skills-title">Technical skills</h2>
+      <p class="skills"><strong>Software</strong>Python, JavaScript, React, Next.js, REST APIs, Git</p>
+      <p class="skills"><strong>Data &amp; systems</strong>PDF parsing, retrieval-augmented generation, Tableau, Supabase, hardware troubleshooting</p>
     </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 rule-t pt-10 pb-2 mt-2 reveal">
-      <div class="md:col-span-3 font-mono text-xs ink-soft" style="letter-spacing: 0.2em;">PRIOR</div>
-      <div class="md:col-span-9">
-        <div class="font-serif text-2xl md:text-3xl mb-1 font-light">Howard Baker Center for Public Policy</div>
-        <div class="font-mono text-xs ink-soft mb-4" style="letter-spacing: 0.15em;">OUTREACH & EVENTS <span class="accent">·</span> UTK</div>
-        <p class="text-base leading-relaxed max-w-3xl">
-          Assisted with event coordination and public outreach for a nonpartisan public policy center, communicating across politically diverse stakeholder groups.
-        </p>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 rule-t pt-10 pb-2 mt-2 reveal">
-      <div class="md:col-span-3 font-mono text-xs ink-soft" style="letter-spacing: 0.2em;">PRIOR</div>
-      <div class="md:col-span-9">
-        <div class="font-serif text-2xl md:text-3xl mb-1 font-light">Whole Foods Market</div>
-        <div class="font-mono text-xs ink-soft mb-4" style="letter-spacing: 0.15em;">CUSTOMER SERVICE <span class="accent">·</span> KNOXVILLE, TN</div>
-        <p class="text-base leading-relaxed max-w-3xl">
-          High-volume retail. Reliability, teamwork, and operating under pressure.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Contact -->
-<section id="contact" class="rule-t">
-  <div class="max-w-6xl mx-auto px-6 py-32 reveal">
-    <div class="section-label mb-14">§ V &nbsp;—&nbsp; Get in Touch</div>
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
-      <div class="md:col-span-7">
-        <h2 class="font-serif font-light italic leading-[0.95] mb-10" style="font-size: clamp(3rem, 8vw, 6rem); letter-spacing: -0.025em;">
-          Currently<br>
-          seeking roles<br>
-          in <span class="accent not-italic font-normal">AI</span>, data,<br>
-          & software.
-        </h2>
-        <p class="font-serif text-xl leading-relaxed max-w-xl ink-soft italic">
-          Most interested in roles where I can ship real systems — applied AI, LLM tooling, data engineering, or product-focused software work. Reach out for full-time opportunities, collaborations, or just to talk shop.
-        </p>
-      </div>
-      <div class="md:col-span-4 md:col-start-9">
-        <div class="space-y-7 font-mono text-sm">
-          <div>
-            <div class="text-xs ink-soft mb-2" style="letter-spacing: 0.2em;">EMAIL</div>
-            <a href="mailto:devintcolby@gmail.com" class="nav-link">devintcolby@gmail.com</a>
-          </div>
-          <div>
-            <div class="text-xs ink-soft mb-2" style="letter-spacing: 0.2em;">PHONE</div>
-            <a href="tel:8658052660" class="nav-link">865 · 805 · 2660</a>
-          </div>
-          <div>
-            <div class="text-xs ink-soft mb-2" style="letter-spacing: 0.2em;">GITHUB</div>
-            <a href="https://github.com/Dcolby1" target="_blank" rel="noopener" class="nav-link">github.com/Dcolby1</a>
-          </div>
-          <div>
-            <div class="text-xs ink-soft mb-2" style="letter-spacing: 0.2em;">LINKEDIN</div>
-            <a href="https://www.linkedin.com/in/devin-colby/" target="_blank" rel="noopener" class="nav-link">linkedin.com/in/devin-colby</a>
-          </div>
-          <div>
-            <div class="text-xs ink-soft mb-2" style="letter-spacing: 0.2em;">LOCATION</div>
-            <span>Knoxville, Tennessee</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
+  </section>
 </main>
-
-<footer class="rule-t py-10">
-  <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 font-mono text-xs ink-soft" style="letter-spacing: 0.18em;">
-    <div>© MMXXVI <span class="accent">·</span> DEVIN COLBY</div>
-    <div>BUILT IN KNOXVILLE, TN</div>
-  </div>
-</footer>
-
-<script>
-  // Reveal sections on scroll
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
-
+<footer id="contact"><div class="wrap foot"><div><h2>Get in touch</h2><p>I’m open to full-time roles in applied AI, application support, and automation.</p></div>
+  <address><a href="mailto:devintcolby@gmail.com">devintcolby@gmail.com</a><div><a href="https://www.linkedin.com/in/devin-colby/">LinkedIn ↗</a><a href="https://github.com/Dcolby1">GitHub ↗</a><a href="tel:+18658052660">865-805-2660</a></div></address></div></footer>
 </body>
 </html>
-

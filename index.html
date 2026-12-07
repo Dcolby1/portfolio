@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Devin Colby — Applied AI Engineer & Historian</title>
-  <meta name="description" content="Portfolio of Devin Colby. Applied AI engineer & historian based at the University of Tennessee, Knoxville. Builds RAG systems, LLM applications, and offline AI tools.">
+  <meta name="description" content="Portfolio of Devin Colby. Applied AI engineer & historian and University of Tennessee, Knoxville graduate. Builds RAG systems, LLM applications, and offline AI tools.">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -244,7 +244,8 @@
       <div>B.S. APPLIED ARTIFICIAL INTELLIGENCE</div>
       <div>B.A. HISTORY</div>
       <div class="mt-4 pt-4 rule-t">UNIVERSITY OF TENNESSEE, KNOXVILLE</div>
-      <div>EXPECTED GRADUATION · DEC. 2026</div>
+      <div>GRADUATED · DEC. 2026</div>
+      <a href="/Devin_Colby_Resume.pdf" class="link-arrow mt-4 inline-block" download>Download résumé (PDF) ↓</a>
     </div>
   </div>
 </section>
@@ -254,7 +255,7 @@
   <div class="max-w-4xl mx-auto px-6 py-24 reveal">
     <div class="section-label mb-12">§ I &nbsp;—&nbsp; About</div>
     <p class="font-serif text-xl md:text-2xl leading-[1.55] drop-cap">
-      I'm a final-year double-major at the University of Tennessee, Knoxville, working at an intersection most people don't expect: <em>applied artificial intelligence</em> and <em>history</em>. Most of what I build involves large language models — a deployed full-stack PWA for shared movie recommendations, a RAG system for academic advising, an offline AI that runs on consumer hardware. But the historical training matters as much as the engineering does; it's what teaches me to ask better questions about <em>what</em> we're building, and <em>why</em>.
+      I graduated from the University of Tennessee, Knoxville, with a B.S. in <em>Applied Artificial Intelligence</em> and a B.A. in <em>History</em>. I’ve built a movie recommender that learns from what I skip, an advising tool that searches university records, and an offline assistant that runs on consumer hardware. My history training shapes how I build all three. Before I trust an answer, I want to know where it came from, whose perspective it reflects, and what the source leaves out.
     </p>
     <div class="mt-10 ornament text-2xl">❦</div>
   </div>
@@ -265,7 +266,7 @@
   <div class="max-w-6xl mx-auto px-6 py-24">
     <div class="flex justify-between items-baseline mb-16 reveal">
       <div class="section-label">§ II &nbsp;—&nbsp; Selected Work</div>
-      <div class="font-mono text-xs ink-soft">03 PROJECTS</div>
+      <div class="font-mono text-xs ink-soft">05 PROJECTS</div>
     </div>
 
     <!-- Project 01 — WatchWise -->
@@ -278,9 +279,9 @@
         <h3 class="font-serif text-4xl md:text-5xl font-light mb-3 leading-tight">
           WatchWise <span class="arrow accent">↗</span>
         </h3>
-        <p class="font-serif italic text-xl ink-soft mb-6">A shared recommendation engine for couples & friends.</p>
+        <p class="font-serif italic text-xl ink-soft mb-6">A watchlist that learns from what you watch and what you skip.</p>
         <p class="text-base leading-relaxed mb-6 max-w-2xl">
-          A full-stack Next.js Progressive Web App that lets users and their partners track and rate movies and shows together, using a four-way rating system to surface personalized recommendations powered by the Anthropic API. Built end-to-end including authentication, persistent storage with Supabase, and sync between paired accounts.
+          A Next.js Progressive Web App for discovering movies and shows. Four rating choices, from enjoyed to not interested, help shape the next set of recommendations. Supabase keeps favorites, ratings, and watchlists in sync across devices signed in to the same account.
         </p>
         <div class="flex flex-wrap gap-2 mb-8">
           <span class="tech-tag">Next.js</span>
@@ -291,7 +292,7 @@
         </div>
         <div class="flex gap-8">
           <a href="https://watchwise-nine.vercel.app/" target="_blank" rel="noopener" class="link-arrow">View Live ↗</a>
-          <a href="https://github.com/Dcolby1" target="_blank" rel="noopener" class="link-arrow">Source ↗</a>
+          <a href="https://github.com/Dcolby1/watchwise" target="_blank" rel="noopener" class="link-arrow">Source ↗</a>
         </div>
       </div>
     </article>
@@ -317,7 +318,7 @@
           <span class="tech-tag">PDF Parsing</span>
         </div>
         <div class="flex gap-8">
-          <a href="https://github.com/Dcolby1" target="_blank" rel="noopener" class="link-arrow">Source ↗</a>
+          <a href="https://github.com/Dcolby1/Dars-advising-bot" target="_blank" rel="noopener" class="link-arrow">Source ↗</a>
         </div>
       </div>
     </article>
@@ -342,8 +343,34 @@
           <span class="tech-tag">Local RAG</span>
         </div>
         <div class="flex gap-8">
-          <a href="https://github.com/Dcolby1" target="_blank" rel="noopener" class="link-arrow">Source ↗</a>
+          <a href="https://github.com/Dcolby1/local-assistant" target="_blank" rel="noopener" class="link-arrow">Source ↗</a>
         </div>
+      </div>
+    </article>
+
+    <article class="project-card rule-t pt-12 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 reveal">
+      <div class="md:col-span-3">
+        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;04</div>
+      </div>
+      <div class="md:col-span-9">
+        <h3 class="font-serif text-4xl md:text-5xl font-light mb-3 leading-tight">Larder &amp; Hearth</h3>
+        <p class="font-serif italic text-xl ink-soft mb-6">One pantry list for two people standing in different aisles.</p>
+        <p class="text-base leading-relaxed mb-6 max-w-2xl">A shared kitchen code connects two devices to the same fridge, freezer, and pantry inventory. Ingredients marked as running low update in real time. The recipe generator turns what’s on hand into printable cards and can suggest a few extras for a shopping trip.</p>
+        <div class="flex flex-wrap gap-2 mb-8"><span class="tech-tag">Next.js</span> <span class="tech-tag">Supabase Realtime</span> <span class="tech-tag">Anthropic API</span></div>
+        <a href="https://larder-hearth.vercel.app/" target="_blank" rel="noopener" class="link-arrow">Open Larder &amp; Hearth ↗</a>
+      </div>
+    </article>
+
+    <article class="project-card rule-t pt-12 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 reveal">
+      <div class="md:col-span-3">
+        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;05</div>
+      </div>
+      <div class="md:col-span-9">
+        <h3 class="font-serif text-4xl md:text-5xl font-light mb-3 leading-tight">Vital Vols</h3>
+        <p class="font-serif italic text-xl ink-soft mb-6">A monthly health check for software delivery teams.</p>
+        <p class="text-base leading-relaxed mb-6 max-w-2xl">Our capstone team built a browser dashboard for comparing project assessments month by month. A reviewer can start with a portfolio-wide trend, drill into a project’s schedule or quality ratings, and see where a report is missing. CSV and JSON imports let teams bring their own assessments.</p>
+        <div class="flex flex-wrap gap-2 mb-8"><span class="tech-tag">JavaScript</span> <span class="tech-tag">Data visualization</span> <span class="tech-tag">CSV / JSON</span></div>
+        <a href="https://vital-vols-dashboard.vercel.app/" target="_blank" rel="noopener" class="link-arrow">Open Vital Vols ↗</a>
       </div>
     </article>
   </div>
@@ -382,6 +409,15 @@
 <section id="background" class="rule-t">
   <div class="max-w-6xl mx-auto px-6 py-24">
     <div class="section-label mb-14 reveal">§ IV &nbsp;—&nbsp; Background</div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 rule-t pt-10 pb-2 reveal">
+      <div class="md:col-span-3 font-mono text-xs ink-soft">JULY – DECEMBER 2026</div>
+      <div class="md:col-span-9">
+        <div class="font-serif text-2xl md:text-3xl mb-1 font-light">Oak Ridge Associated Universities (ORAU)</div>
+        <div class="font-mono text-xs ink-soft mb-4" style="letter-spacing: 0.15em;">AI INTEGRATION INTERN <span class="accent">·</span> OAK RIDGE, TN</div>
+        <p class="text-base leading-relaxed max-w-3xl">Completed my AI integration internship in December 2026.</p>
+      </div>
+    </div>
 
     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 rule-t pt-10 pb-2 reveal">
       <div class="md:col-span-3 font-mono text-xs ink-soft" style="letter-spacing: 0.2em;">RECENT</div>
@@ -448,8 +484,7 @@
             <div class="text-xs ink-soft mb-2" style="letter-spacing: 0.2em;">GITHUB</div>
             <a href="https://github.com/Dcolby1" target="_blank" rel="noopener" class="nav-link">github.com/Dcolby1</a>
           </div>
-         <div>
-		 <div>
+          <div>
             <div class="text-xs ink-soft mb-2" style="letter-spacing: 0.2em;">LINKEDIN</div>
             <a href="https://www.linkedin.com/in/devin-colby/" target="_blank" rel="noopener" class="nav-link">linkedin.com/in/devin-colby</a>
           </div>
@@ -488,3 +523,4 @@
 
 </body>
 </html>
+

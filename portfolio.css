@@ -34,6 +34,8 @@ h1 { font: normal clamp(3.65rem,6.6vw,6rem)/1.12 var(--serif); letter-spacing: -
 .role { font: normal clamp(1.35rem,2.1vw,2rem)/1.28 var(--serif); letter-spacing: -.025em; }
 .bio { max-width: 36rem; font-size: clamp(1.04rem,1.3vw,1.2rem); line-height: 1.67; margin: 1.5rem 0 1.9rem; color: var(--body); }
 .actions,.links { gap: 1.35rem; flex-wrap: wrap; }
+.intro-contact { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin-top: .9rem; }
+.intro-contact a { padding-block: .2rem; color: var(--body); font-size: .92rem; white-space: nowrap; }
 .primary { display: inline-flex; align-items: center; gap: .85rem; background: var(--green); color: white; padding: .75rem 1.1rem; text-decoration: none; border-radius: 3px; font-weight: 600; }
 .primary:hover { background: #28554a; }
 .format { font-size: .65rem; letter-spacing: .1em; border-left: 1px solid #749287; padding-left: .8rem; }

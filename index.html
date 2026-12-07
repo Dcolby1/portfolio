@@ -1,10 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Devin Colby — Applied AI Engineer & Historian</title>
-  <meta name="description" content="Portfolio of Devin Colby. Applied AI engineer & historian and University of Tennessee, Knoxville graduate. Builds RAG systems, LLM applications, and offline AI tools.">
+  <meta name="description" content="Portfolio of Devin Colby, an applied AI engineer and historian in Knoxville, Tennessee. LLM applications, dashboards, and offline AI tools, with live demos and source.">
+  <link rel="canonical" href="https://www.devincolby.dev/">
+  <meta name="theme-color" content="#f5f0e6">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.devincolby.dev/">
+  <meta property="og:title" content="Devin Colby — Applied AI Engineer &amp; Historian">
+  <meta property="og:description" content="LLM applications, dashboards, and offline AI tools, with live demos and source.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23b8451a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23f5f0e6'%3Edc%3C/text%3E%3C/svg%3E">
+  <script>document.documentElement.className = 'js';</script>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -191,8 +200,40 @@
     ::selection { background: var(--accent); color: var(--bg); }
 
     /* Scroll-revealed sections */
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.9s ease, transform 0.9s ease; }
-    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal { transition: opacity 0.9s ease, transform 0.9s ease; }
+    .js .reveal { opacity: 0; transform: translateY(20px); }
+    .js .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* Keyboard focus and skip link */
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+    .skip-link {
+      position: absolute; left: 1rem; top: -4rem; z-index: 60;
+      padding: 0.6rem 1rem; background: var(--ink); color: var(--bg);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+    }
+    .skip-link:focus { top: 0.75rem; }
+
+    /* Project meta line and notes */
+    .project-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      line-height: 1.9;
+      margin-top: 1rem;
+    }
+    .project-facts { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin-bottom: 1.75rem; }
+    .project-facts div { border-left: 1px solid var(--accent); padding-left: 0.8rem; }
+    .project-facts dt { font-family: 'Fraunces', serif; font-size: 1.9rem; font-weight: 300; line-height: 1; }
+    .project-facts dd { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-top: 0.35rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fade-up, .status-pill.live .dot { animation: none; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .project-card, .project-card .arrow, .link-arrow { transition: none; }
+    }
 
     /* Subtle decorative ornament */
     .ornament {
@@ -206,16 +247,19 @@
 </head>
 <body>
 
+<a href="#work" class="skip-link">Skip to work</a>
+
 <!-- Masthead -->
 <header class="masthead">
   <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-    <div class="font-mono text-xs ink-soft" style="letter-spacing: 0.22em;">
-      <span class="hidden sm:inline">VOL · I </span><span class="accent">·</span> PORTFOLIO MMXXVI
+    <div class="font-mono text-xs ink-soft whitespace-nowrap" style="letter-spacing: 0.22em;">
+      <span class="hidden sm:inline">VOL · I <span class="accent">·</span> </span>PORTFOLIO<span class="hidden sm:inline"> MMXXVI</span>
     </div>
-    <nav class="flex gap-6 sm:gap-10 font-mono text-xs uppercase" style="letter-spacing: 0.2em;">
+    <nav aria-label="Sections" class="flex gap-5 sm:gap-10 font-mono text-xs uppercase" style="letter-spacing: 0.2em;">
       <a href="#work" class="nav-link">Work</a>
       <a href="#about" class="nav-link">About</a>
       <a href="#contact" class="nav-link">Contact</a>
+      <a href="/Devin_Colby_Resume.pdf" class="nav-link accent hidden sm:inline">Résumé ↓</a>
     </nav>
   </div>
 </header>
@@ -224,8 +268,9 @@
 
 <!-- Hero -->
 <section class="max-w-6xl mx-auto px-6 pt-16 sm:pt-28 pb-28">
-  <div class="section-label mb-10 fade-up">
-    Knoxville, Tennessee <span class="accent mx-2">·</span> University of Tennessee
+  <div class="mb-10 fade-up flex flex-wrap items-center gap-x-6 gap-y-3">
+    <div class="section-label">Knoxville, Tennessee <span class="accent mx-2">·</span> University of Tennessee</div>
+    <a href="#contact" class="status-pill live"><span class="dot"></span>Open to full-time roles</a>
   </div>
   <h1 class="display-name mb-12 fade-up delay-1">
     <span class="first">Devin</span><br>
@@ -247,12 +292,12 @@
       <div>GRADUATED · DEC. 2026</div>
       <div class="mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-1">
         <a href="/Devin_Colby_Resume.pdf" class="link-arrow" download>Download résumé (PDF) ↓</a>
-        <a href="https://github.com/Dcolby1" class="link-arrow">GitHub ↗</a>
+        <a href="https://github.com/Dcolby1" target="_blank" rel="noopener" class="link-arrow">GitHub ↗</a>
       </div>
       <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1" role="group" aria-label="Contact Devin">
         <a href="mailto:devintcolby@gmail.com" class="nav-link">devintcolby@gmail.com</a>
         <a href="tel:+18658052660" class="nav-link">865-805-2660</a>
-        <a href="https://www.linkedin.com/in/devin-colby/" class="nav-link">LinkedIn ↗</a>
+        <a href="https://www.linkedin.com/in/devin-colby/" target="_blank" rel="noopener" class="nav-link">LinkedIn ↗</a>
       </div>
     </div>
   </div>
@@ -265,6 +310,9 @@
     <p class="font-serif text-xl md:text-2xl leading-[1.55] drop-cap">
       I earned degrees in <em>applied artificial intelligence</em> and <em>history</em> at the University of Tennessee, Knoxville. I’ve cataloged primary sources for museum exhibitions and written software that turns degree audits into searchable records for academic advisors.
     </p>
+    <p class="font-serif text-xl md:text-2xl leading-[1.55] mt-8">
+      Most of what I build puts a language model behind a plain interface someone can use on their phone: a pantry two people share, a recommender that learns from a pass, a dashboard a manager can read in a minute. I finished 2026 as an AI integration intern at Oak Ridge Associated Universities.
+    </p>
     <div class="mt-10 ornament text-2xl">❦</div>
   </div>
 </section>
@@ -274,22 +322,52 @@
   <div class="max-w-6xl mx-auto px-6 py-24">
     <div class="flex justify-between items-baseline mb-16 reveal">
       <div class="section-label">§ II &nbsp;—&nbsp; Selected Work</div>
-      <div class="font-mono text-xs ink-soft">05 PROJECTS</div>
+      <div class="font-mono text-xs ink-soft">06 PROJECTS</div>
     </div>
 
-    <!-- Project 01 — WatchWise -->
+    <!-- Project 01 — Vital Vols -->
     <article class="project-card rule-t pt-12 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 reveal">
       <div class="md:col-span-3">
         <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;01</div>
         <span class="status-pill live"><span class="dot"></span>Live</span>
+        <div class="project-meta">Senior capstone<br>Fall 2026</div>
       </div>
       <div class="md:col-span-9">
-        <h3 class="font-serif text-4xl md:text-5xl font-light mb-3 leading-tight">
-          WatchWise <span class="arrow accent">↗</span>
-        </h3>
+        <h3 class="font-serif text-4xl md:text-5xl font-light mb-3 leading-tight">Vital Vols <span class="arrow accent">↗</span></h3>
+        <p class="font-serif italic text-xl ink-soft mb-6">A monthly health check for software delivery teams.</p>
+        <p class="text-base leading-relaxed mb-6 max-w-2xl">
+          I designed, coded, and deployed our three-person capstone team’s dashboard for reviewing software delivery risk. Each project is rated red, yellow, or green on eight indicators, and the dashboard compares one month with the last. A manager can follow a change in the portfolio totals down to one project’s schedule, budget, or quality rating, then export the view. The public demo runs on generated example data.
+        </p>
+        <dl class="project-facts">
+          <div><dt>8</dt><dd>Health indicators</dd></div>
+          <div><dt>12</dt><dd>Example projects</dd></div>
+          <div><dt>6</dt><dd>Months compared</dd></div>
+          <div><dt>17</dt><dd>Automated tests</dd></div>
+        </dl>
+        <div class="flex flex-wrap gap-2 mb-8">
+          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">Data visualization</span>
+          <span class="tech-tag">CSV / JSON</span>
+          <span class="tech-tag">Vercel</span>
+        </div>
+        <div class="flex flex-wrap gap-x-8 gap-y-3">
+          <a href="https://vital-vols-dashboard.vercel.app/" target="_blank" rel="noopener" class="link-arrow">View Live ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 02 — WatchWise -->
+    <article class="project-card rule-t pt-12 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 reveal">
+      <div class="md:col-span-3">
+        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;02</div>
+        <span class="status-pill live"><span class="dot"></span>Live</span>
+        <div class="project-meta">Personal project<br>2026</div>
+      </div>
+      <div class="md:col-span-9">
+        <h3 class="font-serif text-4xl md:text-5xl font-light mb-3 leading-tight">WatchWise</h3>
         <p class="font-serif italic text-xl ink-soft mb-6">A watchlist that learns from what you watch and what you skip.</p>
         <p class="text-base leading-relaxed mb-6 max-w-2xl">
-          I built a movie and TV recommender that distinguishes between disliking a title and passing on it. It uses favorites and past ratings to suggest six titles at a time and saves each viewer’s watchlist across devices.
+          I built a movie and TV recommender that distinguishes between disliking a title and passing on it. It uses favorites and past ratings to suggest six titles at a time and saves each viewer’s watchlist across devices. It installs on a phone from the browser.
         </p>
         <div class="flex flex-wrap gap-2 mb-8">
           <span class="tech-tag">Next.js</span>
@@ -298,43 +376,90 @@
           <span class="tech-tag">Vercel</span>
           <span class="tech-tag">PWA</span>
         </div>
-        <div class="flex gap-8">
+        <div class="flex flex-wrap gap-x-8 gap-y-3">
           <a href="https://watchwise-nine.vercel.app/" target="_blank" rel="noopener" class="link-arrow">View Live ↗</a>
           <a href="https://github.com/Dcolby1/watchwise" target="_blank" rel="noopener" class="link-arrow">Source ↗</a>
         </div>
       </div>
     </article>
 
-    <!-- Project 02 — Advising Vols -->
+    <!-- Project 03 — Advising Vols -->
     <article class="project-card rule-t pt-12 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 reveal">
       <div class="md:col-span-3">
-        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;02</div>
+        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;03</div>
         <span class="status-pill ink-soft"><span class="dot"></span>Working Prototype</span>
+        <div class="project-meta">Team capstone<br>Spring 2026</div>
       </div>
       <div class="md:col-span-9">
         <h3 class="font-serif text-4xl md:text-5xl font-light mb-3 leading-tight">Advising Vols</h3>
-        <p class="font-serif italic text-xl ink-soft mb-6">RAG-powered academic advising for the University of Tennessee.</p>
+        <p class="font-serif italic text-xl ink-soft mb-6">Degree audits turned into semester plans an advisor can review.</p>
         <p class="text-base leading-relaxed mb-6 max-w-2xl">
-          On a five-person team, I wrote a PDF parser that extracted courses, credit hours, and unmet requirements from UT degree audits. I also developed the student and advisor interfaces for reviewing proposed semester plans.
+          On a five-person team, I wrote a PDF parser that extracts courses, credit hours, GPA, and unmet requirements from UT degree audits. I also built the prototype’s student advising app, where a language model suggests courses from the parsed audit, and the advisor portal for reviewing proposed semester plans.
         </p>
         <div class="flex flex-wrap gap-2 mb-8">
           <span class="tech-tag">Python</span>
-          <span class="tech-tag">RAG</span>
-          <span class="tech-tag">LangChain</span>
-          <span class="tech-tag">Vector DB</span>
+          <span class="tech-tag">pdfplumber</span>
           <span class="tech-tag">Streamlit</span>
+          <span class="tech-tag">Anthropic API</span>
           <span class="tech-tag">PDF Parsing</span>
         </div>
-        <div class="flex gap-8">
+        <div class="flex flex-wrap gap-x-8 gap-y-3">
           <a href="https://github.com/Dcolby1/Dars-advising-bot" target="_blank" rel="noopener" class="link-arrow">Source ↗</a>
         </div>
       </div>
     </article>
 
-    <!-- Project 03 — Offline AI -->
+    <!-- Project 04 — Larder and Hearth -->
     <article class="project-card rule-t pt-12 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 reveal">
       <div class="md:col-span-3">
-        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;03</div>
+        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;04</div>
+        <span class="status-pill live"><span class="dot"></span>Live</span>
+        <div class="project-meta">Personal project<br>2026</div>
+      </div>
+      <div class="md:col-span-9">
+        <h3 class="font-serif text-4xl md:text-5xl font-light mb-3 leading-tight">Larder &amp; Hearth</h3>
+        <p class="font-serif italic text-xl ink-soft mb-6">One pantry list for two people standing in different aisles.</p>
+        <p class="text-base leading-relaxed mb-6 max-w-2xl">
+          I built a shared inventory for the fridge, freezer, and pantry. Two cooks can update the same kitchen from their phones, flag ingredients that are running low, and generate printable recipes using what they have on hand.
+        </p>
+        <div class="flex flex-wrap gap-2 mb-8">
+          <span class="tech-tag">Next.js</span>
+          <span class="tech-tag">Supabase Realtime</span>
+          <span class="tech-tag">Anthropic API</span>
+          <span class="tech-tag">Vercel</span>
+        </div>
+        <div class="flex flex-wrap gap-x-8 gap-y-3">
+          <a href="https://larder-hearth.vercel.app/" target="_blank" rel="noopener" class="link-arrow">View Live ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 05 — Jarrett Archive -->
+    <article class="project-card rule-t pt-12 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 reveal">
+      <div class="md:col-span-3">
+        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;05</div>
+        <span class="status-pill ink-soft"><span class="dot"></span>Research Tool</span>
+        <div class="project-meta">History project<br>2026</div>
+      </div>
+      <div class="md:col-span-9">
+        <h3 class="font-serif text-4xl md:text-5xl font-light mb-3 leading-tight">Jarrett Archive</h3>
+        <p class="font-serif italic text-xl ink-soft mb-6">A research assistant for old newspapers.</p>
+        <p class="text-base leading-relaxed mb-6 max-w-2xl">
+          I built a tool for researching the history of a North Carolina hotel and its town. It searches the Library of Congress’s digitized newspapers for a set of names and places, shows the matching text from each scanned page, and writes a research summary that links back to every original page.
+        </p>
+        <div class="flex flex-wrap gap-2 mb-8">
+          <span class="tech-tag">Next.js</span>
+          <span class="tech-tag">Tailwind CSS</span>
+          <span class="tech-tag">Library of Congress API</span>
+          <span class="tech-tag">Anthropic API</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 06 — Offline AI System -->
+    <article class="project-card rule-t pt-12 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 reveal">
+      <div class="md:col-span-3">
+        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;06</div>
         <span class="status-pill ink-soft"><span class="dot"></span>Completed</span>
       </div>
       <div class="md:col-span-9">
@@ -352,36 +477,6 @@
         </div>
       </div>
     </article>
-
-    <article class="project-card rule-t pt-12 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 reveal">
-      <div class="md:col-span-3">
-        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;04</div>
-      </div>
-      <div class="md:col-span-9">
-        <h3 class="font-serif text-4xl md:text-5xl font-light mb-3 leading-tight">Larder &amp; Hearth</h3>
-        <p class="font-serif italic text-xl ink-soft mb-6">One pantry list for two people standing in different aisles.</p>
-        <p class="text-base leading-relaxed mb-6 max-w-2xl">
-          I built a shared inventory for the fridge, freezer, and pantry. Two cooks can update the same kitchen from their phones, flag ingredients that are running low, and generate printable recipes using what they have on hand.
-        </p>
-        <div class="flex flex-wrap gap-2 mb-8"><span class="tech-tag">Next.js</span> <span class="tech-tag">Supabase Realtime</span> <span class="tech-tag">Anthropic API</span></div>
-        <a href="https://larder-hearth.vercel.app/" target="_blank" rel="noopener" class="link-arrow">Open Larder &amp; Hearth ↗</a>
-      </div>
-    </article>
-
-    <article class="project-card rule-t pt-12 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 reveal">
-      <div class="md:col-span-3">
-        <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.18em;">PROJECT &nbsp;05</div>
-      </div>
-      <div class="md:col-span-9">
-        <h3 class="font-serif text-4xl md:text-5xl font-light mb-3 leading-tight">Vital Vols</h3>
-        <p class="font-serif italic text-xl ink-soft mb-6">A monthly health check for software delivery teams.</p>
-        <p class="text-base leading-relaxed mb-6 max-w-2xl">
-          I designed, coded, and deployed our team’s dashboard for reviewing software delivery risks. Managers can follow a change in the monthly portfolio totals down to an individual project’s schedule, budget, or quality rating.
-        </p>
-        <div class="flex flex-wrap gap-2 mb-8"><span class="tech-tag">JavaScript</span> <span class="tech-tag">Data visualization</span> <span class="tech-tag">CSV / JSON</span></div>
-        <a href="https://vital-vols-dashboard.vercel.app/" target="_blank" rel="noopener" class="link-arrow">Open Vital Vols ↗</a>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -392,7 +487,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
       <div>
         <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.2em;">LANGUAGES & FRAMEWORKS</div>
-        <p class="font-serif text-xl leading-relaxed">Python <span class="ornament">·</span> JavaScript <span class="ornament">·</span> React <span class="ornament">·</span> Next.js</p>
+        <p class="font-serif text-xl leading-relaxed">Python <span class="ornament">·</span> JavaScript <span class="ornament">·</span> React <span class="ornament">·</span> Next.js <span class="ornament">·</span> Streamlit <span class="ornament">·</span> HTML &amp; CSS</p>
       </div>
       <div>
         <div class="font-mono text-xs ink-soft mb-3" style="letter-spacing: 0.2em;">AI & MACHINE LEARNING</div>
@@ -420,29 +515,21 @@
     <div class="section-label mb-14 reveal">§ IV &nbsp;—&nbsp; Background</div>
 
     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 rule-t pt-10 pb-2 reveal">
-      <div class="md:col-span-3 font-mono text-xs ink-soft">JULY – DECEMBER 2026</div>
+      <div class="md:col-span-3 font-mono text-xs ink-soft" style="letter-spacing: 0.2em;">JUL – DEC 2026</div>
       <div class="md:col-span-9">
         <div class="font-serif text-2xl md:text-3xl mb-1 font-light">Oak Ridge Associated Universities (ORAU)</div>
         <div class="font-mono text-xs ink-soft mb-4" style="letter-spacing: 0.15em;">AI INTEGRATION INTERN <span class="accent">·</span> OAK RIDGE, TN</div>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 rule-t pt-10 pb-2 reveal">
-      <div class="md:col-span-3 font-mono text-xs ink-soft" style="letter-spacing: 0.2em;">RECENT</div>
-      <div class="md:col-span-9">
-        <div class="font-serif text-2xl md:text-3xl mb-1 font-light">East Tennessee Historical Society & Museum</div>
-        <div class="font-mono text-xs ink-soft mb-4" style="letter-spacing: 0.15em;">ARCHIVAL RESEARCH <span class="accent">·</span> KNOXVILLE, TN</div>
         <p class="text-base leading-relaxed max-w-3xl">
-          Cataloged primary sources for archival research, exhibitions, and public programs.
+          Contributed to AI integration projects supporting federal government programs. Project details are restricted under sponsor confidentiality requirements.
         </p>
       </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 rule-t pt-10 pb-2 mt-2 reveal">
-      <div class="md:col-span-3 font-mono text-xs ink-soft" style="letter-spacing: 0.2em;">PRIOR</div>
+      <div class="md:col-span-3 font-mono text-xs ink-soft" style="letter-spacing: 0.2em;">JAN – MAY 2023</div>
       <div class="md:col-span-9">
-        <div class="font-serif text-2xl md:text-3xl mb-1 font-light">Howard Baker Center for Public Policy</div>
-        <div class="font-mono text-xs ink-soft mb-4" style="letter-spacing: 0.15em;">OUTREACH & EVENTS <span class="accent">·</span> UTK</div>
+        <div class="font-serif text-2xl md:text-3xl mb-1 font-light">Howard H. Baker Jr. Center for Public Policy</div>
+        <div class="font-mono text-xs ink-soft mb-4" style="letter-spacing: 0.15em;">INTERN, OUTREACH & EVENTS <span class="accent">·</span> UTK</div>
         <p class="text-base leading-relaxed max-w-3xl">
           Supported event coordination and public outreach for the university’s nonpartisan policy center.
         </p>
@@ -450,7 +537,18 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-12 gap-4 rule-t pt-10 pb-2 mt-2 reveal">
-      <div class="md:col-span-3 font-mono text-xs ink-soft" style="letter-spacing: 0.2em;">PRIOR</div>
+      <div class="md:col-span-3 font-mono text-xs ink-soft" style="letter-spacing: 0.2em;">AUG – DEC 2022</div>
+      <div class="md:col-span-9">
+        <div class="font-serif text-2xl md:text-3xl mb-1 font-light">East Tennessee Historical Society & Museum</div>
+        <div class="font-mono text-xs ink-soft mb-4" style="letter-spacing: 0.15em;">INTERN, ARCHIVAL RESEARCH <span class="accent">·</span> KNOXVILLE, TN</div>
+        <p class="text-base leading-relaxed max-w-3xl">
+          Cataloged primary sources for archival research, exhibitions, and public programs.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 rule-t pt-10 pb-2 mt-2 reveal">
+      <div class="md:col-span-3 font-mono text-xs ink-soft" style="letter-spacing: 0.2em;">EARLIER</div>
       <div class="md:col-span-9">
         <div class="font-serif text-2xl md:text-3xl mb-1 font-light">Whole Foods Market</div>
         <div class="font-mono text-xs ink-soft mb-4" style="letter-spacing: 0.15em;">CUSTOMER SERVICE <span class="accent">·</span> KNOXVILLE, TN</div>
@@ -495,7 +593,7 @@
           </div>
           <div>
             <div class="text-xs ink-soft mb-2" style="letter-spacing: 0.2em;">PHONE</div>
-            <a href="tel:8658052660" class="nav-link">865 · 805 · 2660</a>
+            <a href="tel:+18658052660" class="nav-link">865 · 805 · 2660</a>
           </div>
           <div>
             <div class="text-xs ink-soft mb-2" style="letter-spacing: 0.2em;">GITHUB</div>
@@ -540,5 +638,3 @@
 
 </body>
 </html>
-
-
